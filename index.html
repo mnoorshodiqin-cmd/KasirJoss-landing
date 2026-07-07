@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KasirJoss — Aplikasi Kasir Pintar untuk Bisnis Kamu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1B1330;
+    --ink-soft:#2E2450;
+    --bg:#F6F4FB;
+    --bg-alt:#EDE9F8;
+    --paper:#FFFDF6;
+    --line:#E3DEF3;
+    --primary:#5B3DF5;
+    --primary-dark:#4429D6;
+    --accent:#FF6B35;
+    --accent-dark:#E85A2A;
+    --money:#1E9E5A;
+    --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Sora',sans-serif;letter-spacing:-0.01em;color:var(--ink);}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  ul{list-style:none;}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 24px;}
+  img,svg{max-width:100%;}
+
+  /* ===== HEADER ===== */
+  header{background:var(--ink);position:sticky;top:0;z-index:60;border-bottom:1px solid rgba(255,255,255,0.06);}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;max-width:1160px;margin:0 auto;gap:20px;}
+  .logo{font-family:'Sora',sans-serif;font-weight:700;font-size:1.3rem;color:var(--white);display:flex;align-items:center;gap:8px;flex-shrink:0;}
+  .logo .accent{color:var(--accent);}
+  .nav-links{display:flex;align-items:center;gap:26px;overflow-x:auto;scrollbar-width:none;}
+  .nav-links::-webkit-scrollbar{display:none;}
+  .nav-links a{color:#C7BEE8;font-weight:500;font-size:0.9rem;white-space:nowrap;transition:color .15s ease;}
+  .nav-links a:hover{color:var(--white);}
+  .btn-nav-cta{background:var(--accent);color:var(--white);padding:10px 18px;border-radius:999px;font-weight:700;font-size:0.88rem;white-space:nowrap;flex-shrink:0;transition:filter .15s ease;}
+  .btn-nav-cta:hover{filter:brightness(1.08);}
+
+  /* ===== BUTTONS ===== */
+  .btn-primary{
+    background:var(--accent);color:var(--white);padding:15px 26px;border-radius:12px;
+    font-weight:700;font-size:1rem;display:inline-flex;align-items:center;gap:10px;
+    box-shadow:0 6px 0 0 var(--accent-dark);transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .btn-primary:hover{transform:translateY(2px);box-shadow:0 4px 0 0 var(--accent-dark);}
+  .btn-ghost{
+    border:1.5px solid rgba(255,255,255,0.3);color:var(--white);padding:15px 24px;border-radius:12px;
+    font-weight:600;font-size:0.96rem;transition:background .15s ease;
+  }
+  .btn-ghost:hover{background:rgba(255,255,255,0.08);}
+  .btn-ghost.dark{border-color:var(--ink);color:var(--ink);}
+  .btn-ghost.dark:hover{background:var(--ink);color:var(--white);}
+
+  /* ===== HERO ===== */
+  .hero{background:radial-gradient(ellipse at top left, #2E2450 0%, var(--ink) 55%);padding:64px 0 76px;overflow:hidden;}
+  .hero-inner{display:grid;grid-template-columns:1.05fr 0.95fr;gap:52px;align-items:center;}
+  .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:0.76rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;display:inline-block;margin-bottom:16px;}
+  .hero .eyebrow{color:#C7BEE8;}
+  .hero h1{color:var(--white);font-size:clamp(2rem,4.2vw,2.8rem);line-height:1.15;font-weight:700;}
+  .hero h1 .hl{color:var(--accent);}
+  .hero p.lead{color:#C7BEE8;font-size:1.05rem;margin-top:20px;max-width:480px;}
+  .hero-ctas{display:flex;gap:14px;margin-top:30px;flex-wrap:wrap;}
+  .trust-row{display:flex;gap:22px;margin-top:34px;flex-wrap:wrap;}
+  .trust-row div{color:#9C90C4;font-size:0.85rem;display:flex;align-items:center;gap:7px;}
+  .trust-row b{color:var(--white);}
+
+  /* ===== RECEIPT SIGNATURE ELEMENT ===== */
+  .receipt-wrap{display:flex;justify-content:center;}
+  .receipt{
+    width:290px;background:var(--paper);color:var(--ink);border-radius:6px 6px 0 0;
+    padding:26px 22px 30px;position:relative;box-shadow:0 24px 50px rgba(0,0,0,0.35);
+    clip-path:polygon(0% 0%,100% 0%,100% 96%,95% 100%,90% 96%,85% 100%,80% 96%,75% 100%,70% 96%,65% 100%,60% 96%,55% 100%,50% 96%,45% 100%,40% 96%,35% 100%,30% 96%,25% 100%,20% 96%,15% 100%,10% 96%,5% 100%,0% 96%);
+  }
+  .receipt .store{text-align:center;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:0.95rem;letter-spacing:0.03em;}
+  .receipt .addr{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:#8B8499;margin-top:2px;}
+  .receipt hr{border:none;border-top:1px dashed #D8D2E8;margin:14px 0;}
+  .receipt .line{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:0.78rem;margin-bottom:7px;}
+  .receipt .line span:last-child{font-weight:600;}
+  .barcode-strip{height:34px;margin:16px 0 6px;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 3px,var(--ink) 3px 6px,transparent 6px 7px,var(--ink) 7px 9px,transparent 9px 13px,var(--ink) 13px 14px,transparent 14px 18px);}
+  .barcode-num{text-align:center;font-family:'IBM Plex Mono',monospace;font-size:0.62rem;letter-spacing:0.15em;color:#8B8499;}
+  .receipt .total-row{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px;}
+  .receipt .total-row .lbl{font-family:'IBM Plex Mono',monospace;font-size:0.82rem;font-weight:700;}
+  .receipt .total-row .amt{font-family:'IBM Plex Mono',monospace;font-size:1.25rem;font-weight:700;color:var(--money);}
+  .paid-badge{
+    margin-top:14px;background:rgba(30,158,90,0.12);color:var(--money);
+    font-family:'IBM Plex Mono',monospace;font-size:0.72rem;font-weight:700;
+    text-align:center;padding:8px;border-radius:8px;letter-spacing:0.04em;
+  }
+  .scan-pulse{position:absolute;top:-14px;right:16px;width:34px;height:34px;border-radius:50%;background:var(--accent);display:flex;align-items:center;justify-content:center;font-size:1rem;box-shadow:0 6px 16px rgba(255,107,53,0.5);}
+  @keyframes ping{0%{box-shadow:0 0 0 0 rgba(255,107,53,0.5);}100%{box-shadow:0 0 0 14px rgba(255,107,53,0);}}
+  .scan-pulse::before{content:"";position:absolute;inset:0;border-radius:50%;animation:ping 1.8s ease-out infinite;}
+
+  /* ===== SECTION GENERIC ===== */
+  .section{padding:80px 0;}
+  .section-head{max-width:640px;margin:0 auto 40px;text-align:center;}
+  .section-head.left{text-align:left;margin:0 0 36px;}
+  .kicker{font-family:'IBM Plex Mono',monospace;font-size:0.76rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:var(--primary);display:block;margin-bottom:10px;}
+  .kicker.accent{color:var(--accent-dark);}
+  .section h2{font-size:clamp(1.5rem,3.2vw,2.15rem);}
+  .section-head p{color:#5B5876;margin-top:14px;font-size:1rem;}
+
+  /* ===== PROBLEM ===== */
+  .problem-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .problem-card{background:var(--white);border-radius:16px;padding:26px 20px;border:1px solid var(--line);}
+  .problem-card .ic{width:48px;height:48px;border-radius:12px;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:14px;}
+  .problem-card h3{font-size:0.98rem;margin-bottom:6px;}
+  .problem-card p{color:#5B5876;font-size:0.88rem;}
+
+  /* ===== FITUR ===== */
+  .fitur-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .fitur-card{background:var(--white);border-radius:18px;padding:28px;border:1px solid var(--line);transition:transform .15s ease, box-shadow .15s ease;}
+  .fitur-card:hover{transform:translateY(-4px);box-shadow:0 16px 30px rgba(27,19,48,0.08);}
+  .fitur-card .ic{width:50px;height:50px;border-radius:13px;background:var(--primary);color:var(--white);display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:16px;}
+  .fitur-card.highlight .ic{background:var(--accent);}
+  .fitur-card h3{font-size:1.02rem;margin-bottom:8px;}
+  .fitur-card p{color:#5B5876;font-size:0.9rem;}
+  .fitur-card .tag-link{display:inline-block;margin-top:12px;font-size:0.82rem;font-weight:700;color:var(--accent-dark);}
+
+  /* ===== JENIS USAHA ===== */
+  .usaha-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;}
+  .usaha-card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px 18px;text-align:center;transition:transform .15s ease, box-shadow .15s ease, border-color .15s ease;}
+  .usaha-card:hover{transform:translateY(-4px);box-shadow:0 14px 26px rgba(27,19,48,0.08);border-color:var(--primary);}
+  .usaha-card .ic{width:52px;height:52px;border-radius:14px;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin:0 auto 12px;}
+  .usaha-card h3{font-size:0.94rem;margin-bottom:5px;}
+  .usaha-card p{color:#5B5876;font-size:0.82rem;}
+  .usaha-note{display:flex;align-items:center;gap:12px;justify-content:center;margin-top:30px;color:#5B5876;font-size:0.92rem;flex-wrap:wrap;text-align:center;}
+  .usaha-note b{color:var(--ink);}
+
+  /* ===== EXCEL SPOTLIGHT ===== */
+  .excel-section{background:var(--ink);color:var(--white);}
+  .excel-section .kicker{color:var(--accent);}
+  .excel-section h2{color:var(--white);}
+  .excel-section .section-head p{color:#C7BEE8;}
+  .excel-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+  .compare{display:flex;flex-direction:column;gap:16px;}
+  .compare-row{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:14px;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;}
+  .compare-row.old .time{color:#FF9C7A;}
+  .compare-row.new{border-color:rgba(30,158,90,0.4);background:rgba(30,158,90,0.08);}
+  .compare-row.new .time{color:var(--money);}
+  .compare-row .lbl{font-size:0.92rem;font-weight:600;}
+  .compare-row .sub{color:#9C90C4;font-size:0.8rem;margin-top:2px;}
+  .compare-row .time{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:1.1rem;}
+  .excel-steps{display:flex;flex-direction:column;gap:18px;}
+  .excel-step{display:flex;gap:16px;align-items:flex-start;}
+  .excel-step .num{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--white);font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:0.9rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .excel-step h3{color:var(--white);font-size:0.98rem;margin-bottom:4px;}
+  .excel-step p{color:#C7BEE8;font-size:0.88rem;}
+
+  /* ===== MONITOR ===== */
+  .monitor-grid{display:grid;grid-template-columns:1fr 1fr;gap:52px;align-items:center;}
+  .monitor-visual{display:flex;align-items:center;justify-content:center;gap:0;position:relative;}
+  .device{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:18px;width:180px;box-shadow:0 16px 30px rgba(27,19,48,0.08);}
+  .device .dtitle{font-family:'IBM Plex Mono',monospace;font-size:0.7rem;font-weight:700;color:var(--primary);margin-bottom:12px;text-align:center;}
+  .mini-bar{display:flex;align-items:flex-end;gap:5px;height:60px;margin-bottom:10px;}
+  .mini-bar div{flex:1;background:var(--primary);border-radius:3px 3px 0 0;}
+  .mini-stat{display:flex;justify-content:space-between;font-family:'IBM Plex Mono',monospace;font-size:0.68rem;color:#5B5876;padding:5px 0;border-top:1px dashed var(--line);}
+  .mini-stat b{color:var(--money);}
+  .sync-line{width:60px;display:flex;align-items:center;justify-content:center;position:relative;}
+  .sync-line span{font-size:1.4rem;}
+  @keyframes pulseSync{0%,100%{opacity:0.3;}50%{opacity:1;}}
+  .sync-line span{animation:pulseSync 1.6s ease-in-out infinite;}
+  .monitor-list{display:flex;flex-direction:column;gap:16px;}
+  .monitor-item{display:flex;gap:14px;align-items:flex-start;}
+  .monitor-item .ic{width:42px;height:42px;border-radius:11px;background:var(--bg-alt);display:flex;align-items:center;justify-content:center;font-size:1.15rem;flex-shrink:0;}
+  .monitor-item h3{font-size:0.96rem;margin-bottom:3px;}
+  .monitor-item p{color:#5B5876;font-size:0.87rem;}
+  .badge-premium{display:inline-block;background:var(--accent);color:var(--white);font-size:0.72rem;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:14px;font-family:'IBM Plex Mono',monospace;letter-spacing:0.04em;}
+
+  /* ===== PAKET ===== */
+  .paket-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;}
+  .paket-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:34px;position:relative;}
+  .paket-card.premium{border:2px solid var(--primary);}
+  .paket-badge{position:absolute;top:-14px;left:34px;background:var(--primary);color:var(--white);font-size:0.72rem;font-weight:700;padding:5px 14px;border-radius:999px;font-family:'IBM Plex Mono',monospace;}
+  .paket-card h3{font-size:1.3rem;margin-bottom:6px;}
+  .paket-card .desc{color:#5B5876;font-size:0.9rem;margin-bottom:22px;}
+  .paket-list{display:flex;flex-direction:column;gap:11px;margin-bottom:24px;}
+  .paket-list li{display:flex;gap:10px;align-items:flex-start;font-size:0.9rem;color:var(--ink);}
+  .paket-list li .chk{color:var(--money);font-weight:700;flex-shrink:0;}
+  .paket-cta{width:100%;text-align:center;justify-content:center;}
+
+  /* ===== CARA KERJA ===== */
+  .steps-row{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  .step-card{text-align:center;padding:8px;}
+  .step-num{width:46px;height:46px;border-radius:50%;background:var(--primary);color:var(--white);font-family:'IBM Plex Mono',monospace;font-weight:700;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;}
+  .step-card h3{font-size:0.96rem;margin-bottom:6px;}
+  .step-card p{color:#5B5876;font-size:0.86rem;}
+
+  /* ===== TESTIMONI ===== */
+  .testi-card{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:34px;max-width:640px;margin:0 auto;text-align:center;}
+  .testi-card .quote-mark{font-size:2.4rem;color:var(--accent);font-family:'Sora',sans-serif;line-height:0.4;display:block;margin-bottom:14px;}
+  .testi-card p.quote{font-size:1.08rem;color:var(--ink);}
+  .testi-card .who{margin-top:18px;color:#5B5876;font-size:0.9rem;font-weight:600;}
+  .stars{color:var(--accent);letter-spacing:2px;margin-left:6px;}
+
+  /* ===== FAQ ===== */
+  .faq-list{max-width:720px;margin:0 auto;}
+  .faq-item{border-bottom:1px solid var(--line);padding:20px 0;}
+  .faq-q{display:flex;justify-content:space-between;align-items:center;cursor:pointer;font-weight:600;font-size:1rem;}
+  .faq-q .plus{font-size:1.3rem;color:var(--primary);transition:transform .2s ease;flex-shrink:0;margin-left:14px;}
+  .faq-item.open .plus{transform:rotate(45deg);}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .25s ease;color:#5B5876;font-size:0.92rem;}
+  .faq-item.open .faq-a{max-height:220px;padding-top:12px;}
+
+  /* ===== TRIAL CTA ===== */
+  .trial-section{background:linear-gradient(135deg,var(--primary) 0%,var(--primary-dark) 100%);border-radius:26px;padding:56px 40px;color:var(--white);}
+  .trial-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;}
+  .trial-section h2{color:var(--white);font-size:clamp(1.6rem,3.6vw,2.1rem);}
+  .trial-section .section-head{text-align:left;margin:0 0 20px;max-width:100%;}
+  .trial-section .kicker{color:#D7CFFB;}
+  .trial-section > .wrap > .trial-grid > div:first-child p{color:#E4DEFB;font-size:1rem;margin-bottom:26px;}
+  .trial-steps{display:flex;flex-direction:column;gap:14px;background:rgba(255,255,255,0.08);border-radius:16px;padding:24px;}
+  .trial-step{display:flex;gap:12px;align-items:flex-start;font-size:0.92rem;}
+  .trial-step .num{width:26px;height:26px;border-radius:50%;background:var(--accent);font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:0.78rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+  .trial-wa{background:var(--white);color:var(--ink);border-radius:16px;padding:22px;text-align:center;margin-top:22px;}
+  .trial-wa .num-big{font-family:'IBM Plex Mono',monospace;font-weight:700;font-size:1.5rem;color:var(--primary-dark);margin:6px 0 16px;}
+
+  /* ===== FOOTER ===== */
+  footer{background:var(--ink);color:#9C90C4;padding:30px 0;text-align:center;font-size:0.85rem;}
+  footer .logo{justify-content:center;font-size:1.1rem;margin-bottom:8px;}
+
+  .float-wa{
+    position:fixed;bottom:22px;right:22px;z-index:70;background:var(--money);color:var(--white);
+    width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 8px 20px rgba(30,158,90,0.4);font-size:1.4rem;transition:transform .15s ease;
+  }
+  .float-wa:hover{transform:scale(1.08);}
+
+  @media (max-width:960px){
+    .hero-inner{grid-template-columns:1fr;}
+    .receipt-wrap{margin-top:20px;}
+    .problem-grid{grid-template-columns:1fr 1fr;}
+    .fitur-grid{grid-template-columns:1fr 1fr;}
+    .usaha-grid{grid-template-columns:1fr 1fr;}
+    .excel-grid{grid-template-columns:1fr;}
+    .monitor-grid{grid-template-columns:1fr;}
+    .paket-grid{grid-template-columns:1fr;}
+    .steps-row{grid-template-columns:1fr 1fr;}
+    .trial-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+  }
+  @media (max-width:600px){
+    .problem-grid{grid-template-columns:1fr;}
+    .fitur-grid{grid-template-columns:1fr;}
+    .usaha-grid{grid-template-columns:1fr;}
+    .steps-row{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">🧾 Kasir<span class="accent">Joss</span></div>
+    <nav class="nav-links">
+      <a href="#fitur">Fitur</a>
+      <a href="#usaha">Jenis Usaha</a>
+      <a href="#excel">Import Excel</a>
+      <a href="#monitor">KasirMonitor</a>
+      <a href="#paket">Paket Harga</a>
+      <a href="#caraker">Cara Kerja</a>
+      <a href="#testimoni">Testimoni</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn-nav-cta" href="https://wa.me/6285290507669?text=Halo%20KasirJoss%2C%20saya%20mau%20coba%20gratis%20aplikasi%20kasirnya" target="_blank" rel="noopener">Coba Gratis</a>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="beranda">
+  <div class="wrap">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Aplikasi Kasir (POS) Untuk Bisnis Kamu</span>
+        <h1>Catat Manual Bikin Ribet? Saatnya Kasir Kamu <span class="hl">Sepintar Ini.</span></h1>
+        <p class="lead">KasirJoss beresin transaksi, stok, dan laporan keuntungan toko kamu dalam satu aplikasi. Tinggal scan barcode, semua kehitung otomatis — nggak perlu lagi catat manual atau tebak-tebak untung rugi.</p>
+        <div class="hero-ctas">
+          <a class="btn-primary" href="https://wa.me/6285290507669?text=Halo%20KasirJoss%2C%20saya%20mau%20coba%20gratis%20aplikasi%20kasirnya" target="_blank" rel="noopener">📲 Coba Gratis Sekarang</a>
+          <a class="btn-ghost" href="#fitur">Lihat Fitur Lengkap</a>
+        </div>
+        <div class="trust-row">
+          <div>✅ <b>Scan barcode</b> transaksi &amp; produk</div>
+          <div>📊 <b>Import Excel</b> ribuan produk</div>
+          <div>📱 <b>Pantau jarak jauh</b> (Premium)</div>
+        </div>
+      </div>
+
+      <div class="receipt-wrap">
+        <div class="receipt">
+          <div class="scan-pulse">📷</div>
+          <div class="store">TOKO MAKMUR JAYA</div>
+          <div class="addr">Jl. Merdeka No. 12 — Kasir 01</div>
+          <hr>
+          <div class="line"><span>Indomie Goreng x2</span><span>8.000</span></div>
+          <div class="line"><span>Aqua 600ml x1</span><span>4.000</span></div>
+          <div class="line"><span>Roti Tawar x1</span><span>12.000</span></div>
+          <div class="barcode-strip"></div>
+          <div class="barcode-num">8 992761 111017</div>
+          <div class="total-row"><span class="lbl">TOTAL</span><span class="amt">Rp 24.000</span></div>
+          <div class="paid-badge">✓ LUNAS · QRIS/TUNAI</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section class="section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Masih repot di kasir?</span>
+      <h2>Kalau ini masih terjadi di toko kamu, saatnya upgrade</h2>
+    </div>
+    <div class="problem-grid">
+      <div class="problem-card"><div class="ic">🧮</div><h3>Hitung manual rawan salah</h3><p>Total belanja dihitung satu-satu, gampang keliru terutama pas lagi ramai.</p></div>
+      <div class="problem-card"><div class="ic">📦</div><h3>Stok nggak ke-update</h3><p>Sering kehabisan barang tanpa disadari karena stok dicatat belakangan.</p></div>
+      <div class="problem-card"><div class="ic">❓</div><h3>Nggak tau untung bersih</h3><p>Omset kelihatan besar, tapi keuntungan aslinya tebak-tebakan.</p></div>
+      <div class="problem-card"><div class="ic">🏃</div><h3>Harus standby di toko</h3><p>Mau tau kondisi bisnis, harus datang langsung atau telepon karyawan.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- FITUR UTAMA -->
+<section class="section" id="fitur" style="background:var(--bg-alt);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker accent">Fitur utama</span>
+      <h2>Semua yang toko kamu butuhkan, dalam satu aplikasi</h2>
+      <p>Dirancang supaya transaksi cepat, stok akurat, dan laporan keuangan selalu update — tanpa perlu keahlian teknis.</p>
+    </div>
+    <div class="fitur-grid">
+      <div class="fitur-card"><div class="ic">🔫</div><h3>Scan Barcode buat Transaksi</h3><p>Checkout secepat kedip. Tinggal scan barcode produk, harga dan stok langsung terhitung otomatis di struk.</p></div>
+      <div class="fitur-card"><div class="ic">➕</div><h3>Scan Barcode buat Tambah Produk</h3><p>Produk baru datang? Scan barcode-nya sekali, produk otomatis tersimpan lengkap dengan data dasarnya.</p></div>
+      <div class="fitur-card highlight"><div class="ic">📥</div><h3>Import Produk Massal via Excel</h3><p>Punya ratusan atau ribuan produk? Upload satu file Excel, semua produk langsung masuk sekaligus.</p><a class="tag-link" href="#excel">Lihat cara kerjanya →</a></div>
+      <div class="fitur-card"><div class="ic">📈</div><h3>Laporan Omset &amp; Keuntungan Otomatis</h3><p>Laporan harian, mingguan, dan bulanan terhitung sendiri — nggak perlu rekap manual di buku atau Excel terpisah.</p></div>
+      <div class="fitur-card"><div class="ic">📦</div><h3>Manajemen Stok Real-time</h3><p>Stok berkurang otomatis setiap transaksi, plus ada peringatan kalau stok mulai menipis.</p></div>
+      <div class="fitur-card"><div class="ic">🧾</div><h3>Struk Digital &amp; Cetak</h3><p>Struk bisa dicetak lewat printer kasir atau dikirim ke pelanggan secara digital, sesuai kebutuhan toko.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- JENIS USAHA -->
+<section class="section" id="usaha">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Multi-fungsi</span>
+      <h2>Satu Aplikasi, Cocok untuk Berbagai Jenis Usaha</h2>
+      <p>KasirJoss dirancang fleksibel — bukan cuma untuk toko sembako, tapi juga usaha dagang dan jasa lain yang butuh transaksi cepat dan pencatatan rapi.</p>
+    </div>
+    <div class="usaha-grid">
+      <div class="usaha-card"><div class="ic">📦</div><h3>Grosir</h3><p>Transaksi jumlah besar tetap cepat dihitung.</p></div>
+      <div class="usaha-card"><div class="ic">🏪</div><h3>Retail &amp; Toko</h3><p>Kelola ratusan produk dengan rapi.</p></div>
+      <div class="usaha-card"><div class="ic">☕</div><h3>Cafe</h3><p>Pesanan tercatat cepat, cocok jam ramai.</p></div>
+      <div class="usaha-card"><div class="ic">🍽️</div><h3>Resto</h3><p>Menu &amp; struk terkelola dalam satu aplikasi.</p></div>
+      <div class="usaha-card"><div class="ic">🔧</div><h3>Toko Onderdil &amp; Bengkel</h3><p>Kode barcode banyak varian sparepart tetap gampang.</p></div>
+      <div class="usaha-card"><div class="ic">💇</div><h3>Salon &amp; Spa</h3><p>Catat transaksi jasa dan produk sekaligus.</p></div>
+      <div class="usaha-card"><div class="ic">🧩</div><h3>Usaha Dagang Lain</h3><p>Toko kelontong, ATK, dan sejenisnya.</p></div>
+      <div class="usaha-card"><div class="ic">🛠️</div><h3>Usaha Jasa Lain</h3><p>Cocok untuk usaha jasa yang juga menjual produk pendukung.</p></div>
+    </div>
+    <div class="usaha-note">📠 <b>Semua jenis usaha di atas</b> bisa cetak struk transaksi langsung dari aplikasi, atau kirim struk digital ke pelanggan.</div>
+  </div>
+</section>
+
+<!-- IMPORT EXCEL SPOTLIGHT -->
+<section class="section excel-section" id="excel">
+  <div class="wrap">
+    <div class="section-head left">
+      <span class="kicker">Paling dicari</span>
+      <h2>Punya Ratusan atau Ribuan Produk? Nggak Perlu Input Satu-Satu</h2>
+      <p>Kalau input manual lewat HP atau tablet, nambahin ratusan produk bisa makan waktu berhari-hari kerja. Dengan KasirJoss, siapkan satu file Excel berisi nama produk, harga, stok, dan kode barcode — upload sekali, semua produk langsung masuk ke sistem dalam hitungan menit.</p>
+    </div>
+    <div class="excel-grid">
+      <div class="compare">
+        <div class="compare-row old">
+          <div><div class="lbl">Cara lama — input manual</div><div class="sub">Satu per satu lewat HP/tablet</div></div>
+          <div class="time">± 3 hari kerja</div>
+        </div>
+        <div class="compare-row new">
+          <div><div class="lbl">Cara KasirJoss — import Excel</div><div class="sub">Upload satu file, semua produk masuk</div></div>
+          <div class="time">± 5 menit</div>
+        </div>
+      </div>
+      <div class="excel-steps">
+        <div class="excel-step"><div class="num">1</div><div><h3>Siapkan file Excel</h3><p>Isi kolom nama produk, harga, stok, dan kode barcode sesuai template yang disediakan.</p></div></div>
+        <div class="excel-step"><div class="num">2</div><div><h3>Upload di menu Import Produk</h3><p>Pilih file Excel-nya langsung dari aplikasi KasirJoss, tidak perlu alat tambahan lain.</p></div></div>
+        <div class="excel-step"><div class="num">3</div><div><h3>Semua produk otomatis masuk</h3><p>Nama, harga, stok, dan barcode langsung tersimpan lengkap dan siap dipakai transaksi.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KASIRMONITOR -->
+<section class="section" id="monitor">
+  <div class="wrap">
+    <div class="monitor-grid">
+      <div class="monitor-visual">
+        <div class="device">
+          <div class="dtitle">KASIRJOSS · KASIR</div>
+          <div class="mini-bar"><div style="height:35%;background:var(--accent);"></div><div style="height:60%;"></div><div style="height:45%;"></div><div style="height:80%;"></div><div style="height:55%;"></div></div>
+          <div class="mini-stat"><span>Transaksi hari ini</span><b>142</b></div>
+          <div class="mini-stat"><span>Stok menipis</span><span style="color:var(--accent-dark);">3 item</span></div>
+        </div>
+        <div class="sync-line"><span>🔄</span></div>
+        <div class="device">
+          <div class="dtitle">KASIRMONITOR · OWNER</div>
+          <div class="mini-bar"><div style="height:50%;"></div><div style="height:70%;"></div><div style="height:40%;"></div><div style="height:90%;background:var(--money);"></div><div style="height:65%;"></div></div>
+          <div class="mini-stat"><span>Omset bulan ini</span><b>Rp 48,2jt</b></div>
+          <div class="mini-stat"><span>Keuntungan bersih</span><b>Rp 12,6jt</b></div>
+        </div>
+      </div>
+      <div>
+        <span class="badge-premium">FITUR PREMIUM</span>
+        <h2 style="margin-bottom:16px;">Pantau Toko dari Mana Saja, Tanpa Harus Standby di Kasir</h2>
+        <p style="color:#5B5876;margin-bottom:26px;">Versi Premium KasirJoss dilengkapi aplikasi pendamping <b>KasirMonitor</b>, khusus untuk pemilik usaha. Semua data tersinkron otomatis dari aplikasi kasir di toko.</p>
+        <div class="monitor-list">
+          <div class="monitor-item"><div class="ic">📦</div><div><h3>Cek stok real-time</h3><p>Tau persis produk apa yang tersisa dan yang mulai menipis, kapan saja.</p></div></div>
+          <div class="monitor-item"><div class="ic">🧾</div><div><h3>Pantau transaksi masuk</h3><p>Lihat transaksi yang terjadi di toko secara langsung dari HP kamu.</p></div></div>
+          <div class="monitor-item"><div class="ic">💰</div><div><h3>Omset &amp; keuntungan otomatis</h3><p>Omset dan keuntungan bersih terhitung sendiri, harian sampai bulanan.</p></div></div>
+          <div class="monitor-item"><div class="ic">🔁</div><div><h3>Tambah stok dari jarak jauh</h3><p>Tambahkan stok langsung dari KasirMonitor, otomatis tersinkron ke KasirJoss yang terhubung di toko.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PAKET HARGA -->
+<section class="section" id="paket" style="background:var(--bg-alt);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker accent">Pilih sesuai kebutuhan</span>
+      <h2>Standard atau Premium, Dua-duanya Bikin Kasir Kamu Naik Level</h2>
+    </div>
+    <div class="paket-grid">
+      <div class="paket-card">
+        <h3>Standard</h3>
+        <p class="desc">Satu aplikasi kasir mandiri, cocok untuk usaha dengan satu lokasi yang dikelola sendiri.</p>
+        <ul class="paket-list">
+          <li><span class="chk">✓</span> Aplikasi KasirJoss mandiri (1 aplikasi)</li>
+          <li><span class="chk">✓</span> Scan barcode untuk transaksi</li>
+          <li><span class="chk">✓</span> Scan barcode untuk tambah produk</li>
+          <li><span class="chk">✓</span> Import produk massal via Excel</li>
+          <li><span class="chk">✓</span> Laporan transaksi &amp; stok dasar</li>
+        </ul>
+        <a class="btn-ghost dark paket-cta" href="https://wa.me/6285290507669?text=Halo%20KasirJoss%2C%20saya%20mau%20coba%20gratis%20versi%20Standard" target="_blank" rel="noopener">Coba Gratis Versi Standard</a>
+      </div>
+      <div class="paket-card premium">
+        <span class="paket-badge">PALING DIREKOMENDASIKAN</span>
+        <h3>Premium</h3>
+        <p class="desc">Semua fitur Standard, plus KasirMonitor untuk pemilik yang mau pantau usaha dari jarak jauh.</p>
+        <ul class="paket-list">
+          <li><span class="chk">✓</span> Semua fitur di paket Standard</li>
+          <li><span class="chk">✓</span> Aplikasi KasirMonitor terpisah untuk owner</li>
+          <li><span class="chk">✓</span> Pantau stok, transaksi, omset &amp; untung real-time</li>
+          <li><span class="chk">✓</span> Tambah stok dari KasirMonitor, otomatis sync</li>
+          <li><span class="chk">✓</span> Cocok untuk pemilik dengan banyak cabang</li>
+        </ul>
+        <a class="btn-primary paket-cta" href="https://wa.me/6285290507669?text=Halo%20KasirJoss%2C%20saya%20mau%20coba%20gratis%20versi%20Premium" target="_blank" rel="noopener">Coba Gratis Versi Premium</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA KERJA -->
+<section class="section" id="caraker">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Cara kerja</span>
+      <h2>Mulai Pakai KasirJoss, Nggak Ribet</h2>
+    </div>
+    <div class="steps-row">
+      <div class="step-card"><div class="step-num">1</div><h3>Install KasirJoss</h3><p>Pasang aplikasi di HP atau tablet yang dipakai di kasir toko.</p></div>
+      <div class="step-card"><div class="step-num">2</div><h3>Tambahkan produk</h3><p>Scan satuan atau import massal via Excel untuk produk yang banyak.</p></div>
+      <div class="step-card"><div class="step-num">3</div><h3>Mulai transaksi</h3><p>Tinggal scan barcode, total dan struk langsung muncul otomatis.</p></div>
+      <div class="step-card"><div class="step-num">4</div><h3>Pantau dari KasirMonitor</h3><p>Khusus versi Premium — cek stok, omset, dan untung dari HP kamu sendiri.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section class="section" id="testimoni" style="background:var(--bg-alt);">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker accent">Apa kata mereka?</span>
+      <h2>Dipakai Pemilik Usaha Kecil sampai Menengah</h2>
+    </div>
+    <div class="testi-card">
+      <span class="quote-mark">&#8220;</span>
+      <p class="quote">Dulu nambahin 600 produk baru ke sistem kasir bisa makan waktu seminggu. Sejak pakai KasirJoss, tinggal upload Excel, langsung beres dalam hitungan menit. Sekarang saya juga bisa cek omset toko dari rumah lewat KasirMonitor.</p>
+      <div class="who">— Bu Rina, Pemilik Toko Sembako <span class="stars">★★★★★</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Pertanyaan yang sering muncul</span>
+      <h2>Masih ada yang mau ditanyakan?</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Apakah KasirJoss bisa dipakai offline?<span class="plus">+</span></div>
+        <div class="faq-a">Bisa. Transaksi tetap bisa dilakukan tanpa koneksi internet, dan data akan tersinkron kembali begitu koneksi tersedia (khusus fitur yang membutuhkan sinkronisasi seperti KasirMonitor).</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Format file Excel untuk import produk gimana?<span class="plus">+</span></div>
+        <div class="faq-a">Tinggal isi kolom nama produk, harga, stok, dan kode barcode sesuai template yang kami sediakan saat kamu mendaftar uji coba.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Barcode produk saya belum ada, gimana?<span class="plus">+</span></div>
+        <div class="faq-a">Tidak masalah. KasirJoss tetap bisa membuatkan kode internal untuk produk tanpa barcode, jadi transaksi tetap bisa berjalan normal.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Bisa dipakai di lebih dari satu kasir sekaligus?<span class="plus">+</span></div>
+        <div class="faq-a">Bisa, tergantung kebutuhan toko. Untuk penggunaan multi-kasir dengan pemantauan terpusat, versi Premium dengan KasirMonitor lebih disarankan.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Kalau sudah pakai Standard, bisa upgrade ke Premium nanti?<span class="plus">+</span></div>
+        <div class="faq-a">Bisa. Kamu bisa mulai dari versi Standard dulu, lalu upgrade ke Premium kapan saja saat sudah butuh fitur KasirMonitor.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Apakah data transaksi dan stok toko saya aman?<span class="plus">+</span></div>
+        <div class="faq-a">Aman. Data toko kamu tersimpan dengan baik dan hanya bisa diakses lewat akun toko kamu sendiri.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRIAL CTA -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="trial-section">
+      <div class="wrap" style="padding:0;">
+        <div class="trial-grid">
+          <div>
+            <div class="section-head">
+              <span class="kicker">Uji coba gratis</span>
+              <h2>Coba Gratis KasirJoss Sekarang</h2>
+            </div>
+            <p>Nggak perlu langsung beli. Coba dulu langsung di toko kamu, rasakan bedanya sebelum memutuskan pilih versi Standard atau Premium.</p>
+            <div class="trial-wa">
+              <div style="font-size:0.85rem;color:#5B5876;">Hubungi via WhatsApp</div>
+              <div class="num-big">📲 0852 9050 7669</div>
+              <a class="btn-primary" style="width:100%;justify-content:center;" href="https://wa.me/6285290507669?text=Halo%20KasirJoss%2C%20saya%20mau%20coba%20gratis%20aplikasi%20kasirnya" target="_blank" rel="noopener">Chat Sekarang, Dapatkan Uji Coba</a>
+            </div>
+          </div>
+          <div class="trial-steps">
+            <div class="trial-step"><div class="num">1</div><div>Chat ke nomor WhatsApp KasirJoss di samping.</div></div>
+            <div class="trial-step"><div class="num">2</div><div>Ceritakan jenis usaha kamu dan perkiraan jumlah produk.</div></div>
+            <div class="trial-step"><div class="num">3</div><div>Tim kami bantu setup akun dan berikan akses uji coba gratis.</div></div>
+            <div class="trial-step"><div class="num">4</div><div>Konsultasi gratis untuk menentukan versi Standard atau Premium yang paling cocok.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="logo">🧾 Kasir<span style="color:var(--accent);">Joss</span></div>
+    <div>Kasir Pintar, Bisnis Makin Terukur.</div>
+    <div style="margin-top:6px;">© 2026 KasirJoss. All rights reserved. · WhatsApp: 0852 9050 7669</div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/6285290507669?text=Halo%20KasirJoss%2C%20saya%20mau%20tanya%20soal%20aplikasi%20kasir" target="_blank" rel="noopener" aria-label="Chat WhatsApp">💬</a>
+
+<script>
+  function toggleFaq(el){
+    const item = el.parentElement;
+    document.querySelectorAll('.faq-item').forEach(i => { if(i !== item) i.classList.remove('open'); });
+    item.classList.toggle('open');
+  }
+</script>
+
+</body>
+</html>
